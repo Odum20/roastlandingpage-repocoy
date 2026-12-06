@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "generator": "repocoy",
+  "originRepoName": "roastlandingpage",
+  "sourceRepoId": "1245808297",
+  "sourceRepoFullName": "Odum20/roastlandingpage",
+  "boundaryCounts": {
+    "sourceFilesProtected": 22,
+    "includedFilesCount": 5,
+    "failedFilesCount": 0
+  },
+  "excludedSourceFilesCount": 22,
+  "publicRepoName": "roastlandingpage-repocoy",
+  "publicRepoFullName": "Odum20/roastlandingpage-repocoy",
+  "publishedAt": "2026-12-06",
+  "headline": "Roastlandingpage",
+  "description": "Is your landing page leaking conversions? Let's check. Welcome to Roast My Landing Page, the ultimate visual audit playground designed for builders, SaaS founders, and marketers. Submit any company URL or upload screenshots of your designs to get instant, multi-modal AI teardowns. Need a reality check? Savage Roast Mode will light up your bad color",
+  "summary": "Is your landing page leaking conversions? Let's check. Welcome to Roast My Landing Page, the ultimate visual audit playground designed for builders, SaaS founders, and marketers. Submit any company URL or upload screenshots of your designs to get instant, multi-modal AI teardowns. Need a reality check? Savage Roast Mode will light up your bad color",
+  "license": "CC-BY-4.0",
+  "primaryLanguage": "TypeScript",
+  "includedFiles": [
+    "README.md",
+    "LICENSE",
+    "public/favicon.svg",
+    "security_spec.md",
+    ".repocoy/manifest.json"
+  ],
+  "coverImageUrl": "https://raw.githubusercontent.com/Odum20/roastlandingpage-repocoy/HEAD/public/favicon.svg",
+  "previewImageSource": "app-logo",
+  "previewAssetPath": "public/favicon.svg",
+  "selectedAssetIds": [
+    "asset_1245808297_0_README_md",
+    "asset_1245808297_2_security_spec_md",
+    "asset_1245808297_1_favicon_svg"
+  ],
+  "assetOverrides": {},
+  "assetReplacements": {
+    "asset_1245808297_2_security_spec_md": {
+      "content": "# Security Specification - Roast My Page\n\n## 1. Data Invariants\n- A user document must exist for every authenticated user who interacts with the app.\n- A user can only access (read/write) their own profile.\n- Credit balances (`websiteCredits`, `roastCredits`) must be non-negative integers.\n- The `isPremium` flag is immutable for the user (only admins should be able to change it).\n- `uid` and `email` fields are immutable after creation.\n\n## 2. The \"Dirty Dozen\" Payloads\n1. **Identity Theft:** Attempt to read another user's profile using their UID.\n2. **Identity Spoofing:** Attempt to create a user profile with a `uid` that doesn't match the authenticated user's UID.\n3. **Email Hijacking:** Attempt to update the `email` field to a different value.\n4. **Credit Injection:** Attempt to set `websiteCredits` to a massive number without using increment logic (though rules can't distinguish increment from set easily, we should bound the update).\n5. **Negative Credits:** Attempt to set credits to a negative value.\n6. **Self-Promotion:** Attempt to set `isPremium` to `true` as a standard user.\n7. **Cross-User Write:** Attempt to update another user's credit balance.\n8. **Shadow Field Injection:** Attempt to add an unauthorized field like `isAdmin: true` to the user document.\n9. **Unverified Creation:** Attempt to create a profile while `email_verified` is false.\n10. **ID Poisoning:** Attempt to create a user document with a 1MB string as the document ID.\n11. **Relational Break:** Attempt to update a user doc such that the `uid` field no longer matches the document ID.\n12. **Malformed Payload:** Attempt to write a string value to the `websiteCredits` field.\n\n## 3. Conflict Report\n\n| Collection | Identity Spoofing | State Shortcutting | Resource Poisoning |\n| :--- | :--- | :--- | :--- |\n| `users` | Blocked via `userId == request.auth.uid` | Protected by `isValidUser` | `isValidId` and size checks |\n\n## 4. Admin Access\n- `[REDACTED_EMAIL]` is granted administrative access.\n",
+      "fileName": "security_spec.md",
+      "mimeType": "text/markdown",
+      "isBase64": false,
+      "replacedAt": "2026-12-06T16:59:45.467Z"
+    }
+  },
+  "customFolders": [],
+  "customAssets": [],
+  "quarantineOverrideUnlocked": false,
+  "overriddenAssetIds": []
+}
